@@ -1,0 +1,20 @@
+# PDF parsing
+PyMuPDF==1.24.5
+
+# Gemini embeddings
+google-genai==1.73.1
+
+# Milvus client
+pymilvus==2.4.4
+
+# PostgreSQL + pgvector (psycopg3)
+psycopg[binary]>=3.1,<3.3
+pgvector==0.3.2
+
+python-dotenv==1.0.1
+
+# Needed by pymilvus -> environs; ensure version exposes __version_info__
+marshmallow>=3.13,<4.0
+
+# For pkg_resources used by pymilvus
+setuptools==68.2.2

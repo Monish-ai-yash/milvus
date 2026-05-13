@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "milvus-implmentation"
+version = "0.1.0"
+description = "PDF → Gemini → Milvus → pgvector pipeline"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { text = "Proprietary" }
+authors = [{ name = "Your Team" }]
+
+dependencies = [
+  # Direct runtime deps (pinned to installed versions)
+  "pymupdf==1.24.5",
+  "google-genai==1.73.1",
+  "pymilvus==2.4.4",
+  "psycopg[binary]==3.2.13",
+  "pgvector==0.3.2",
+  "python-dotenv==1.0.1",
+  # Compatibility pins required by pymilvus/environs
+  "marshmallow==3.26.2",
+  # Provide pkg_resources used by pymilvus at runtime
+  "setuptools==68.2.2",
+]
+
+[project.scripts]
+milvus-pipeline = "main_script:main"
+
+[tool.uv]
+# uv will produce a lock file from this spec: `uv lock`
+dev-dependencies = []
